@@ -62,7 +62,7 @@ const linkItems: LinkItem[] = [
 const socials = [
   { icon: <FaTwitch />, url: "https://www.twitch.tv/blipr6" },
   { icon: <FaYoutube />, url: "https://www.youtube.com/@blipR6" },
-  { icon: <FaDiscord />, url: "https://discord.gg/S9MueNj96E" },
+  { icon: <FaDiscord />, url: "https://discord.gg/7kQfMg8MXK" },
 ];
 
 const Links = () => {

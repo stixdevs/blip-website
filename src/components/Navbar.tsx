@@ -74,7 +74,7 @@ const Navbar = () => {
             },
             {
               icon: <FaDiscord />,
-              url: "https://discord.gg/S9MueNj96E",
+              url: "https://discord.gg/7kQfMg8MXK",
             },
           ].map((item, i) => (
             <a

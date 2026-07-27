@@ -29,7 +29,7 @@ const links: SocialLink[] = [
   },
   {
     name: "DISCORD",
-    url: "https://discord.gg/S9MueNj96E",
+    url: "https://discord.gg/7kQfMg8MXK",
     description: "Join the community",
     icon: <FaDiscord />,
     active: true,
