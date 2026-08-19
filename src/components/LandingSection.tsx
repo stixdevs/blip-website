@@ -106,7 +106,7 @@ const LandingSection = () => {
           </h1>
 
           <p className="font-body text-lg md:text-xl text-muted-foreground mb-3">
-            Twitch Streamer · Rainbow Six Siege · Arc Raiders
+            Twitch Streamer · Rainbow Six Siege
           </p>
 
           <div className="flex justify-center items-center gap-3 mb-6">
@@ -194,12 +194,12 @@ const LandingSection = () => {
           </p>
 
           <p>
-            I’m starting to branch out into new games (Arc Raiders being one of them), and I have big
-            dreams of doing this full-time someday. For now, I’m just really grateful you’re here.
+            I’m starting to branch out into new games, and I have big
+            dreams of doing this full-time someday.
           </p>
 
           <p className="text-primary font-medium">
-            Yahs queen. 💀✨
+            For now, I'm just really gratefull you're here, queen. 💀✨
           </p>
 
           <p className="text-sm opacity-70">

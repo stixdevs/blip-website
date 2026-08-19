@@ -56,7 +56,6 @@ const ProfileSection = () => {
             <DossierField label="CODENAME" value="blip" />
             <DossierField label="PRIMARY GAME" value="Tom Clancy's Rainbow Six Siege" />
             <DossierField label="FAVORITE R6 OPERATOR" value="NØKK — HEL Presence Reduction" />
-            <DossierField label="SECONDARY GAME" value="Arc Raiders" />
             <DossierField label="SPECIAL UNITS" value="🐈 cheeto  ·  🐈‍⬛ mochie" />
             <DossierField label="STATUS" value="Ready for chaos" />
 
