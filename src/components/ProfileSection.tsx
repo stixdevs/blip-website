@@ -1,89 +1,56 @@
 import { useEffect } from "react";
-import profileArt from "@/assets/operator-art.png";
+import profileArt from "@/assets/motorcycle-profile.jpg";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { onSectionNavigate } from "@/lib/scrollEvents";
 
 const ProfileSection = () => {
   const heading = useScrollReveal();
-  const image = useScrollReveal({ rootMargin: "0px 0px -80px 0px" });
-  const dossier = useScrollReveal({ rootMargin: "0px 0px -80px 0px" });
+  const card = useScrollReveal({ rootMargin: "0px 0px -80px 0px" });
 
   useEffect(() => {
     return onSectionNavigate(() => {
       heading.reset();
-      image.reset();
-      dossier.reset();
+      card.reset();
     });
-  }, [heading.reset, image.reset, dossier.reset]);
+  }, [heading.reset, card.reset]);
 
   return (
-    <section id="about" className="relative py-12 scanline-overlay">
-      <div className="container mx-auto px-6">
-        <div
-          ref={heading.ref}
-          className={`flex items-center gap-3 mb-12 reveal-up ${heading.isVisible ? "reveal-visible" : "reveal-hidden"}`}
-        >
-          <span className="h-px flex-1 bg-tactical-line" />
-          <h2 className="font-display text-2xl tracking-[0.2em] text-primary text-glow">
-            // operator profile ✦
-          </h2>
-          <span className="h-px flex-1 bg-tactical-line" />
+    <section id="about" className="site-section site-container">
+      <div
+        ref={heading.ref}
+        className={`pixel-section-heading reveal-up ${heading.isVisible ? "reveal-visible" : "reveal-hidden"}`}
+      >
+        <span />
+        <h2>ABOUT ME</h2>
+        <span />
+      </div>
+
+      <div
+        ref={card.ref}
+        className={`about-card reveal-scale ${card.isVisible ? "reveal-visible" : "reveal-hidden"}`}
+      >
+        <div className="about-copy">
+          <h3>Hey! I’m BlipR6 <span>✦</span></h3>
+          <p className="about-lead">
+            I’m a streamer and Rainbow Six Siege content creator. I started streaming in 2025, and
+            I’m working to make it my full-time dream.
+          </p>
+          <p className="about-note">
+            I love the community we’ve built together—with the people around me and all of you who
+            tune in. I thank God for this journey and feel truly blessed by your support. Cheeto and
+            Mochi, my two cats, and I appreciate every one of you. I’m especially grateful to my
+            husband for making it possible for me to pursue this full-time. Thanks for being here!
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Profile art */}
-          <div
-            ref={image.ref}
-            className={`relative tactical-border bg-card box-glow aspect-[3/4] flex items-center justify-center overflow-hidden group reveal-left ${image.isVisible ? "reveal-visible" : "reveal-hidden"}`}
-          >
-            <img
-              src={profileArt}
-              alt="blip as Nøkk with two cats, Cheeto & Mochie"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-            <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-primary/50" />
-            <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-primary/50" />
-            <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-primary/50" />
-            <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-primary/50" />
-          </div>
-
-          {/* Dossier info */}
-          <div
-            ref={dossier.ref}
-            className={`flex flex-col justify-center space-y-6 reveal-stagger reveal-right ${dossier.isVisible ? "reveal-visible" : "reveal-hidden"}`}
-          >
-            <DossierField label="CODENAME" value="blip" />
-            <DossierField label="PRIMARY GAME" value="Tom Clancy's Rainbow Six Siege" />
-            <DossierField label="FAVORITE R6 OPERATOR" value="NØKK — HEL Presence Reduction" />
-            <DossierField label="SPECIAL UNITS" value="🐈 cheeto  ·  🐈‍⬛ mochie" />
-            <DossierField label="STATUS" value="Ready for chaos" />
-
-            <div className="pt-4">
-              <p className="font-body text-muted-foreground leading-relaxed">
-                A stealth operator in theory, chaos operator in practice.
-                Known for questionable decisions, accidental destruction,
-                clutch moments that shouldn't work, and a community that
-                shows up equally for the gameplay and the laughs. Occasionally
-                assisted by two furry co-streamers with zero tactical discipline.
-              </p>
-            </div>
-          </div>
+        <div className="about-art">
+          <img
+            src={profileArt}
+            alt="BlipR6 sitting on a motorcycle wearing a helmet"
+          />
         </div>
       </div>
     </section>
   );
 };
-
-const DossierField = ({ label, value }: { label: string; value: string }) => (
-  <div className="border-b border-tactical-line pb-3">
-    <span className="font-display text-xs tracking-[0.2em] text-muted-foreground block mb-1">
-      {label}
-    </span>
-    <span className="font-display text-base tracking-wider text-foreground">
-      {value}
-    </span>
-  </div>
-);
 
 export default ProfileSection;

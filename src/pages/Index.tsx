@@ -8,15 +8,15 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <main className="site-shell">
+      <div className="site-skyline" aria-hidden="true" />
       <Navbar />
       <LandingSection />
-      
       <ProfileSection />
       <SocialLinks />
       <SupportLinks />
       <Footer />
-    </div>
+    </main>
   );
 };
 

@@ -1,7 +1,7 @@
 import { FaTwitch, FaYoutube, FaDiscord, FaDonate, FaGift, FaEtsy } from "react-icons/fa";
-import { Globe } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import pfp from "@/assets/pfp.png";
+import pixelHiveArt from "@/assets/pixel-hive.png";
 
 const TWITCH_CHANNEL = "blipr6";
 
@@ -16,7 +16,7 @@ const buildEmbedUrl = () => {
   const params = new URLSearchParams();
   params.set("channel", TWITCH_CHANNEL);
   params.set("autoplay", "true");
-  getParents().forEach((p) => params.append("parent", p));
+  getParents().forEach((parent) => params.append("parent", parent));
   return `https://player.twitch.tv/?${params.toString()}`;
 };
 
@@ -30,104 +30,84 @@ interface LinkItem {
 
 const linkItems: LinkItem[] = [
   {
-    name: "blipr6.com",
-    url: "/",
-    icon: <Globe className="w-5 h-5" />,
-    external: false,
-    active: true,
-  },
-  {
     name: "Tips — StreamElements",
     url: "https://streamelements.com/blipr6/tip",
-    icon: <FaDonate className="text-lg" />,
+    icon: <FaDonate />,
     external: true,
     active: true,
   },
   {
     name: "Throne — Send a Gift!",
     url: "https://throne.com/blipr6",
-    icon: <FaGift className="text-lg" />,
+    icon: <FaGift />,
     external: true,
     active: true,
   },
   {
-    name: "Etsy Merch — Coming Soon ✨",
-    url: "#",
-    icon: <FaEtsy className="text-lg" />,
-    external: false,
-    active: false,
+    name: "Etsy — Shop BlipR6",
+    url: "https://www.etsy.com/shop/BlipR6",
+    icon: <FaEtsy />,
+    external: true,
+    active: true,
   },
 ];
 
 const socials = [
-  { icon: <FaTwitch />, url: "https://www.twitch.tv/blipr6" },
-  { icon: <FaYoutube />, url: "https://www.youtube.com/@blipR6" },
-  { icon: <FaDiscord />, url: "https://discord.gg/7kQfMg8MXK" },
+  { name: "Twitch", icon: <FaTwitch />, url: "https://www.twitch.tv/blipr6" },
+  { name: "YouTube", icon: <FaYoutube />, url: "https://www.youtube.com/@blipR6" },
+  { name: "Discord", icon: <FaDiscord />, url: "https://discord.gg/7kQfMg8MXK" },
 ];
 
 const Links = () => {
   return (
-    <div className="min-h-screen bg-background flex items-start justify-center py-12 px-4">
-      <div className="w-full max-w-md flex flex-col items-center gap-6">
+    <main className="site-shell links-shell">
+      <div className="site-skyline" aria-hidden="true" />
+      <div className="site-container link-page">
+        <header className="links-header">
+          <Link to="/" className="pixel-wordmark links-wordmark" aria-label="BlipR6 home">
+            BLIP<span>R6</span>
+          </Link>
+          <p className="links-tagline">RAINBOW SIX SIEGE · STREAMER · BEE ENJOYER</p>
+          <div className="pixel-art-banner links-art" aria-hidden="true">
+            <img src={pixelHiveArt} alt="" />
+          </div>
+        </header>
 
-        {/* Profile Picture */}
-        <img
-          src={pfp}
-          alt="blip profile"
-          className="w-24 h-24 rounded-full object-cover border-2 border-primary/60 shadow-[0_0_20px_rgba(255,0,150,0.4)]"
-        />
+        <section className="links-socials" aria-label="Social media">
+          <div className="pixel-section-heading reveal-visible">
+            <span />
+            <h2>FOLLOW ME</h2>
+            <span />
+          </div>
+          <div className="social-row">
+            {socials.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="social-link"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+        </section>
 
-        {/* Username */}
-        <div className="text-center">
-          <h1 className="font-display text-2xl tracking-[0.15em] text-primary text-glow">
-            @blipr6
-          </h1>
-          <p className="font-body text-sm text-muted-foreground mt-1">
-            Rainbow Six Siege streamer & content creator
-          </p>
-        </div>
-
-        {/* Social Icons */}
-        <div className="flex items-center gap-6">
-          {socials.map((s, i) => (
-            <a
-              key={i}
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-2xl text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              {s.icon}
-            </a>
-          ))}
-        </div>
-
-        {/* Link Boxes */}
-        <div className="w-full flex flex-col gap-3 mt-4">
+        <nav className="links-list" aria-label="BlipR6 links">
           {linkItems.map((item) => {
-            const classes = `group relative flex items-center gap-4 w-full p-4 bg-card tactical-border transition-all duration-300 box-glow ${
-              item.active
-                ? "hover:border-primary cursor-pointer"
-                : "opacity-50 cursor-default"
-            }`;
-
             const content = (
               <>
-                <span className="text-muted-foreground group-hover:text-primary transition-colors">
-                  {item.icon}
-                </span>
-                <span className="font-display text-sm tracking-widest text-foreground group-hover:text-primary transition-colors">
-                  {item.name}
-                </span>
-                {item.active && (
-                  <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-                )}
+                <span className="links-list-icon">{item.icon}</span>
+                <span className="links-list-name">{item.name}</span>
+                {item.external && <ArrowUpRight className="links-list-arrow" aria-hidden="true" />}
               </>
             );
 
             if (!item.active) {
               return (
-                <div key={item.name} className={classes}>
+                <div key={item.name} className="links-list-item is-inactive">
                   {content}
                 </div>
               );
@@ -140,7 +120,7 @@ const Links = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={classes}
+                  className="links-list-item"
                 >
                   {content}
                 </a>
@@ -148,28 +128,41 @@ const Links = () => {
             }
 
             return (
-              <Link key={item.name} to={item.url} className={classes}>
+              <Link key={item.name} to={item.url} className="links-list-item">
                 {content}
               </Link>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Twitch Stream */}
-        <div className="w-full mt-2">
-          <div className="tactical-border bg-card box-glow overflow-hidden">
-            <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+        <section className="links-stream" aria-label="Twitch stream">
+          <div className="pixel-section-heading reveal-visible">
+            <span />
+            <h2>WATCH ON TWITCH</h2>
+            <span />
+          </div>
+          <div className="stream-card">
+            <span className="stream-badge">
+              <span className="stream-dot" />
+              TWITCH PLAYER
+            </span>
+            <div className="stream-ratio">
               <iframe
                 src={buildEmbedUrl()}
                 className="absolute inset-0 w-full h-full"
                 allowFullScreen
-                title="blip Twitch Stream"
+                title="blip's Twitch stream"
               />
             </div>
           </div>
-        </div>
+        </section>
+
+        <footer className="links-footer">
+          <span>© {new Date().getFullYear()} BLIPR6</span>
+          <Link to="/">BACK TO BLIPR6.COM</Link>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 };
 

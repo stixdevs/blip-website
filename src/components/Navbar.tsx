@@ -1,15 +1,59 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaTwitch, FaYoutube, FaDiscord } from "react-icons/fa";
-import pfp from "@/assets/pfp.png";
 import { emitSectionNavigate } from "@/lib/scrollEvents";
+
+const sectionLinks = [
+  { id: "about", label: "ABOUT" },
+  { id: "socials", label: "SOCIALS" },
+  { id: "support", label: "SUPPORT" },
+];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let frame = 0;
+    const updateScrollState = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        progressRef.current?.style.setProperty("transform", `scaleX(${progress})`);
+        setScrolled(window.scrollY > 50);
+        if (window.scrollY < 200) setActiveSection("");
+        frame = 0;
+      });
+    };
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    updateScrollState();
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = sectionLinks
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visibleSection) setActiveSection(visibleSection.target.id);
+      },
+      { rootMargin: "-20% 0px -65% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -22,72 +66,64 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-border"
-          : ""
+      className={`site-nav transition-all duration-300 ${
+        scrolled ? "site-nav-scrolled" : ""
       }`}
     >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
+      <div className="scroll-progress-track" aria-hidden="true">
+        <span ref={progressRef} />
+      </div>
+      <div className="site-container site-nav-inner">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-3 group"
+          className="site-nav-brand group"
+          aria-label="Back to top"
         >
-          <img
-            src={pfp}
-            alt="blip profile"
-            className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover border border-primary/40 shadow-[0_0_8px_rgba(255,0,150,0.6)] group-hover:shadow-[0_0_14px_rgba(255,0,150,0.9)] transition-all duration-300"
-          />
-
-          <span className="font-display text-xl tracking-[0.2em] text-primary text-glow group-hover:opacity-90 transition-opacity">
-            blip
+          <span className="font-display text-lg tracking-widest text-foreground group-hover:text-primary transition-colors">
+            blip<span className="text-primary">r6</span>
           </span>
         </button>
 
-        {/* Nav Links */}
-        <div className="hidden md:flex items-center gap-8">
-          {["ABOUT", "SCHEDULE", "SOCIALS", "SUPPORT"].map((item) => (
+        <div className="hidden sm:flex items-center gap-5">
+          {sectionLinks.map(({ id, label }) => (
             <button
-              key={item}
-              onClick={() => scrollToSection(item.toLowerCase())}
-              className="group relative font-display text-xs tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
+              key={id}
+              onClick={() => scrollToSection(id)}
+              aria-current={activeSection === id ? "location" : undefined}
+              className={`site-nav-link ${activeSection === id ? "is-active" : ""}`}
             >
-              {item}
-
-              {/* Animated underline */}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+              {label}
             </button>
           ))}
         </div>
 
-        {/* Social Icons */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           {[
             {
               icon: <FaTwitch />,
               url: "https://www.twitch.tv/blipr6",
+              label: "Twitch",
             },
             {
               icon: <FaYoutube />,
               url: "https://www.youtube.com/@blipR6",
+              label: "YouTube",
             },
             {
               icon: <FaDiscord />,
               url: "https://discord.gg/7kQfMg8MXK",
+              label: "Discord",
             },
-          ].map((item, i) => (
+          ].map((item) => (
             <a
-              key={i}
+              key={item.label}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative text-muted-foreground hover:text-primary transition-colors duration-300 text-lg"
+              aria-label={item.label}
+              className="site-nav-social"
             >
               {item.icon}
-
-              {/* Animated underline */}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </div>

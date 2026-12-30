@@ -12,16 +12,13 @@ const Footer = () => {
   }, [footer.reset]);
 
   return (
-    <footer className="relative py-12 mt-12 border-t border-tactical-line">
+    <footer className="site-footer">
       <div
         ref={footer.ref}
-        className={`container mx-auto px-6 text-center reveal-scale ${footer.isVisible ? "reveal-visible" : "reveal-hidden"}`}
+        className={`site-container text-center reveal-scale ${footer.isVisible ? "reveal-visible" : "reveal-hidden"}`}
       >
-        <p className="font-display text-xs tracking-[0.3em] text-muted-foreground">
-          © {new Date().getFullYear()} blip // all rights reserved
-        </p>
-        <p className="font-body text-xs text-muted-foreground/50 mt-2">
-          Built with stix's unpaid labor
+        <p className="font-display text-xs tracking-widest text-muted-foreground">
+          © {new Date().getFullYear()} BLIPR6 · THANKS FOR STOPPING BY
         </p>
       </div>
     </footer>
